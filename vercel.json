@@ -1,12 +1,3 @@
 {
-  "routes": [
-    { "src": "/", "dest": "/index.html" },
-    { "src": "/a-propos", "dest": "/index.html" },
-    { "src": "/actualites", "dest": "/index.html" },
-    { "src": "/contact", "dest": "/index.html" },
-    { "src": "/devenir-membre", "dest": "/index.html" },
-    { "src": "/evenements", "dest": "/index.html" },
-    { "src": "/membres", "dest": "/index.html" },
-    { "src": "/partenaires", "dest": "/index.html" }
-  ]
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }
