@@ -1,23 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Search, MapPin, Phone, Mail, Building2 } from "lucide-react";
 import { SiteLayout, PageHeader } from "@/components/site/SiteLayout";
 
-export const Route = createFileRoute("/membres")({
-  head: () => ({
-    meta: [
-      { title: "Annuaire des membres — ASAC Sénégal" },
-      {
-        name: "description",
-        content:
-          "Découvrez les compagnies d'assurance et cabinets de courtage membres de l'ASAC Sénégal.",
-      },
-      { property: "og:title", content: "Annuaire des membres — ASAC Sénégal" },
-      { property: "og:description", content: "Annuaire officiel des assureurs et courtiers membres." },
-    ],
-  }),
-  component: MembersPage,
-});
 
 type Member = {
   name: string;
@@ -44,7 +28,7 @@ const members: Member[] = [
 
 const filters = ["Tous", "Assureur", "Courtier", "Réassureur"] as const;
 
-function MembersPage() {
+export default function MembersPage() {
   const [filter, setFilter] = useState<(typeof filters)[number]>("Tous");
   const [query, setQuery] = useState("");
 

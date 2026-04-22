@@ -1,8 +1,8 @@
-import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Menu, X, Shield } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { GLOBAL_INFOS } from "@/constants/global-infos";
+import { Link } from "react-router-dom";
 
 const navItems = [
   { to: "/", label: "Accueil" },
@@ -37,7 +37,6 @@ export function SiteHeader() {
             <Link
               key={item.to}
               to={item.to}
-              activeOptions={{ exact: item.to === "/" }}
               className="rounded-md px-3 py-2 text-sm font-medium text-foreground/80 transition-colors hover:text-primary data-[status=active]:text-primary data-[status=active]:font-semibold"
             >
               {item.label}
@@ -69,7 +68,6 @@ export function SiteHeader() {
             <Link
               key={item.to}
               to={item.to}
-              activeOptions={{ exact: item.to === "/" }}
               onClick={() => setOpen(false)}
               className="rounded-md px-3 py-2.5 text-sm font-medium text-foreground/80 hover:bg-muted data-[status=active]:bg-muted data-[status=active]:text-primary"
             >

@@ -1,6 +1,6 @@
 import { GLOBAL_INFOS } from "@/constants/global-infos";
-import { Link } from "@tanstack/react-router";
 import { Shield, Mail, Phone, MapPin, Linkedin, Facebook } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export function SiteFooter() {
   return (
@@ -50,9 +50,9 @@ export function SiteFooter() {
           <div className="gold-divider mt-2 mb-4" />
           <ul className="space-y-2.5 text-sm text-primary-foreground/80">
             <li><Link to="/devenir-membre" className="hover:text-gold">Devenir membre</Link></li>
-            <li><Link to="/devenir-membre" hash="conditions" className="hover:text-gold">Conditions d'adhésion</Link></li>
-            <li><Link to="/devenir-membre" hash="avantages" className="hover:text-gold">Avantages membres</Link></li>
-            <li><Link to="/devenir-membre" hash="formulaire" className="hover:text-gold">Formulaire d'inscription</Link></li>
+            <li><Link to="/devenir-membre" className="hover:text-gold">Conditions d'adhésion</Link></li>
+            <li><Link to="/devenir-membre" className="hover:text-gold">Avantages membres</Link></li>
+            <li><Link to="/devenir-membre" className="hover:text-gold">Formulaire d'inscription</Link></li>
           </ul>
         </div>
 

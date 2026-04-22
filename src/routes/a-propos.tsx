@@ -1,23 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { Eye, Target, History, Users } from "lucide-react";
 import { SiteLayout, PageHeader } from "@/components/site/SiteLayout";
 import aboutImg from "@/assets/about-meeting.jpg";
 
-export const Route = createFileRoute("/a-propos")({
-  head: () => ({
-    meta: [
-      { title: "À propos — ASAC Sénégal" },
-      {
-        name: "description",
-        content:
-          "Mission, vision et historique de l'Association Professionnelle des Assureurs et Courtiers du Sénégal.",
-      },
-      { property: "og:title", content: "À propos — ASAC Sénégal" },
-      { property: "og:description", content: "Mission, vision, historique et gouvernance." },
-    ],
-  }),
-  component: AboutPage,
-});
 
 const timeline = [
   { year: "2005", text: "Création officielle de l'association sous l'impulsion de dix compagnies fondatrices." },
@@ -34,7 +18,7 @@ const board = [
   { name: "Mme Fatou Ndiaye", role: "Trésorière" },
 ];
 
-function AboutPage() {
+export default function APropos() {
   return (
     <SiteLayout>
       <PageHeader

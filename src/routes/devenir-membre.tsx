@@ -1,4 +1,3 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import {
   CheckCircle2,
@@ -16,25 +15,6 @@ import {
 } from "lucide-react";
 import { z } from "zod";
 import { SiteLayout, PageHeader } from "@/components/site/SiteLayout";
-
-export const Route = createFileRoute("/devenir-membre")({
-  head: () => ({
-    meta: [
-      { title: "Devenir membre — ASAC Sénégal" },
-      {
-        name: "description",
-        content:
-          "Rejoignez l'ASAC Sénégal : conditions d'adhésion, types de membres, avantages et processus d'inscription complet.",
-      },
-      { property: "og:title", content: "Devenir membre — ASAC Sénégal" },
-      {
-        property: "og:description",
-        content: "Tout savoir sur l'adhésion à l'Association Professionnelle des Assureurs et Courtiers du Sénégal.",
-      },
-    ],
-  }),
-  component: BecomeMemberPage,
-});
 
 const memberTypes = [
   {
@@ -117,7 +97,7 @@ const adhesionSchema = z.object({
   consent: z.literal("on", { message: "Vous devez accepter la Charte d'éthique" }),
 });
 
-function BecomeMemberPage() {
+export default function BecomeMemberPage() {
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 

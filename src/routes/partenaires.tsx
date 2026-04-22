@@ -1,21 +1,7 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
 import { Building2, GraduationCap, Landmark, Globe } from "lucide-react";
 import { SiteLayout, PageHeader } from "@/components/site/SiteLayout";
+import { Link } from "react-router-dom";
 
-export const Route = createFileRoute("/partenaires")({
-  head: () => ({
-    meta: [
-      { title: "Partenaires — ASAC Sénégal" },
-      {
-        name: "description",
-        content: "Institutions, organisations et entreprises qui accompagnent l'ASAC Sénégal.",
-      },
-      { property: "og:title", content: "Partenaires — ASAC Sénégal" },
-      { property: "og:description", content: "Nos partenaires institutionnels et techniques." },
-    ],
-  }),
-  component: PartnersPage,
-});
 
 const categories = [
   {
@@ -40,7 +26,7 @@ const categories = [
   },
 ];
 
-function PartnersPage() {
+export default function PartnersPage() {
   return (
     <SiteLayout>
       <PageHeader

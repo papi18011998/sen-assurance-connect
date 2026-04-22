@@ -1,23 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Mail, Phone, MapPin, Clock, Send, CheckCircle2 } from "lucide-react";
 import { z } from "zod";
 import { SiteLayout, PageHeader } from "@/components/site/SiteLayout";
 
-export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact — ASAC Sénégal" },
-      {
-        name: "description",
-        content: "Contactez l'Association Professionnelle des Assureurs et Courtiers du Sénégal.",
-      },
-      { property: "og:title", content: "Contact — ASAC Sénégal" },
-      { property: "og:description", content: "Adresse, téléphone et formulaire de contact." },
-    ],
-  }),
-  component: ContactPage,
-});
 
 const contactSchema = z.object({
   name: z.string().trim().min(2, "Nom trop court").max(100),
@@ -26,7 +11,7 @@ const contactSchema = z.object({
   message: z.string().trim().min(10, "Message trop court").max(2000),
 });
 
-function ContactPage() {
+export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 

@@ -1,23 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { Calendar, MapPin, Clock, ArrowRight } from "lucide-react";
 import { SiteLayout, PageHeader } from "@/components/site/SiteLayout";
 import eventsImg from "@/assets/events-conference.jpg";
 
-export const Route = createFileRoute("/evenements")({
-  head: () => ({
-    meta: [
-      { title: "Événements — ASAC Sénégal" },
-      {
-        name: "description",
-        content: "Forums, conférences, ateliers et formations organisés par l'ASAC Sénégal.",
-      },
-      { property: "og:title", content: "Événements — ASAC Sénégal" },
-      { property: "og:description", content: "Calendrier des événements de l'ASAC Sénégal." },
-      { property: "og:image", content: eventsImg },
-    ],
-  }),
-  component: EventsPage,
-});
 
 const upcoming = [
   {
@@ -52,7 +36,7 @@ const past = [
   { date: "Décembre 2025", title: "Assemblée Générale Ordinaire", attendees: "75 membres" },
 ];
 
-function EventsPage() {
+export default function EventsPage() {
   return (
     <SiteLayout>
       <PageHeader

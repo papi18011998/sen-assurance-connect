@@ -1,21 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { Calendar, ArrowRight } from "lucide-react";
 import { SiteLayout, PageHeader } from "@/components/site/SiteLayout";
-
-export const Route = createFileRoute("/actualites")({
-  head: () => ({
-    meta: [
-      { title: "Actualités — ASAC Sénégal" },
-      {
-        name: "description",
-        content: "Suivez les dernières actualités du secteur de l'assurance au Sénégal et en Afrique de l'Ouest.",
-      },
-      { property: "og:title", content: "Actualités — ASAC Sénégal" },
-      { property: "og:description", content: "Actualités du secteur de l'assurance au Sénégal." },
-    ],
-  }),
-  component: NewsPage,
-});
 
 const articles = [
   {
@@ -56,7 +40,7 @@ const articles = [
   },
 ];
 
-function NewsPage() {
+export default function NewsPage() {
   return (
     <SiteLayout>
       <PageHeader
